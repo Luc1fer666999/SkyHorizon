@@ -1,37 +1,1005 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Astro & Anomal's</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyHorizon</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+/* ===== BASE ===== */
+:root {
+  --primary:#004a99; --primary-dark:#003580; --menu-hover:#003272;
+  --menu-sub:#1a5faa; --border:#dde3ec; --text:#1c2333;
+  --muted:#6b7694; --accent:#ffcc00; --bg:#f5f7fa;
+  --font:'Segoe UI',system-ui,Tahoma,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:14px;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:var(--primary);transition:color .2s}
+a:hover{color:var(--primary-dark)}
+ul{list-style:none;padding:0;margin:0}
+h1,h2,h3,h4{font-weight:700;line-height:1.3;margin:0 0 .5em}
+p{margin:0 0 1em}
+img{display:block;max-width:100%}
+hr{border:none;border-top:1px solid var(--border);margin:6px 0}
+
+/* ===== HEADER TOP ===== */
+.header-top{position:relative;overflow:hidden;height:100px;width:100%}
+.header-top img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.header-overlay{position:absolute;inset:0;background:rgba(0,0,0,.30);display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.social-icons{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:14px}
+.social-icons a{color:#fff;font-size:22px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.15);transition:opacity .2s,transform .2s}
+.social-icons a:hover{opacity:.85;transform:translateY(-2px)}
+.search-box{display:flex;align-items:center;background:rgba(255,255,255,.95);border-radius:4px;padding:4px 10px;margin-left:auto;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.search-box input{border:none;outline:none;padding:5px 6px;background:transparent;font-size:14px;width:200px;font-family:var(--font);color:var(--text)}
+.search-box button{border:none;background:transparent;cursor:pointer;color:var(--primary);font-size:15px}
+
+/* ===== HEADER BOTTOM ===== */
+.header-bottom{background:var(--primary);color:#fff;padding:20px 0 0;position:relative}
+.container{max-width:1400px;margin:0 auto;padding:0 24px}
+.brand-section{margin-bottom:14px}
+.logo{font-size:30px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;cursor:pointer;display:inline-block}
+.logo span{color:var(--accent)}
+.tagline{font-size:13px;font-style:italic;opacity:.82;margin-top:4px;color:rgba(255,255,255,.9)}
+
+/* ===== NAV BAR ===== */
+.main-nav{border-top:1px solid rgba(255,255,255,.20);position:relative}
+.nav-list{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;padding:0;margin:0;gap:0}
+.nav-item{position:relative;flex-shrink:0}
+.nav-item>.nav-link{display:flex;align-items:center;gap:5px;padding:12px 14px;color:#fff;font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s;cursor:pointer;height:100%}
+.nav-item>.nav-link:hover,.nav-item.open>.nav-link{background:rgba(255,255,255,.15)}
+.nav-arrow{font-size:10px;transition:transform .25s;opacity:.8}
+.nav-item.open>.nav-link .nav-arrow{transform:rotate(180deg)}
+
+/* ===== MEGA PANEL ===== */
+.mega-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(-6px);display:flex;background:var(--primary);min-width:520px;border-top:3px solid #fff;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:2000;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s,visibility .22s,transform .22s}
+.nav-item.open .mega-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-left{width:260px;flex-shrink:0;padding:6px 0;background:var(--primary)}
+.mega-right{flex:1;min-width:240px;background:var(--menu-sub);border-left:1px solid rgba(255,255,255,.15);padding:6px 0}
+.mega-item{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;color:#fff;font-size:14px;cursor:pointer;transition:background .2s;border-left:3px solid transparent}
+.mega-item:hover,.mega-item.active{background:var(--menu-hover);border-left-color:#fff}
+.mega-item+.mega-item{border-top:1px solid rgba(255,255,255,.10)}
+.mega-arrow{font-size:14px;opacity:.7;flex-shrink:0}
+.mega-item.active .mega-arrow{opacity:1}
+.mega-sub{display:none}
+.mega-sub.visible{display:block}
+.mega-sub-title{display:block;padding:8px 20px 6px;color:rgba(255,255,255,.55);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.mega-sub-item{display:block;padding:10px 20px;color:rgba(255,255,255,.92);font-size:13px;cursor:pointer;transition:background .2s,color .2s;border-left:3px solid transparent}
+.mega-sub-item:hover{background:var(--menu-hover);color:#fff;border-left-color:rgba(255,255,255,.6)}
+.mega-sub-item+.mega-sub-item{border-top:1px solid rgba(255,255,255,.08)}
+
+/* ===== PAGE LAYOUT ===== */
+.page-layout{display:flex;max-width:1400px;margin:0 auto;align-items:flex-start;background:#fff;min-height:600px}
+
+/* ===== SIDEBAR ===== */
+.sidebar{width:256px;flex-shrink:0;border-right:1px solid var(--border);padding:20px 0;background:#fff}
+.sidebar-block{padding:0 0 20px;margin-bottom:4px}
+.sidebar-title{font-size:14px;font-weight:700;color:#fff;background:var(--primary);padding:8px 14px;margin:0 0 8px}
+.sidebar-list{list-style:disc;padding:0 12px 0 30px;margin:0}
+.sidebar-list li{margin-bottom:7px}
+.sidebar-list a{color:var(--primary);font-size:13px;line-height:1.5;cursor:pointer;transition:color .2s}
+.sidebar-list a:hover{text-decoration:underline;color:var(--primary-dark)}
+
+/* ===== MAIN CONTENT ===== */
+.main-content{flex:1;padding:24px 28px;min-width:0;background:#fff}
+.content-section{display:none}
+.content-section.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== NEWS SECTIONS ===== */
+.news-section{margin-bottom:32px}
+.news-section-title{font-size:17px;font-weight:700;color:var(--text);border-left:4px solid var(--primary);padding-left:12px;margin:0 0 16px}
+.news-item{display:flex;gap:16px;align-items:flex-start;padding:12px 0}
+.news-date{color:var(--muted);font-size:13px;white-space:nowrap;min-width:80px;flex-shrink:0;padding-top:2px}
+.news-body{flex:1;min-width:0}
+.news-item-full{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:14px 0}
+.news-item-full-body{flex:1;min-width:0}
+.news-item-full-actions{flex-shrink:0;padding-top:4px}
+.news-date-inline{font-size:13px;color:var(--muted);margin:4px 0 6px;display:flex;align-items:center;gap:5px}
+.news-date-inline i{color:var(--primary)}
+.news-item-full-body p{font-size:13px;color:#444;margin:6px 0 0;line-height:1.55}
+.news-title-link{color:var(--text);font-size:14px;line-height:1.5;font-weight:600;cursor:pointer;transition:color .2s;display:block}
+.news-title-link:hover{color:var(--primary)}
+
+/* ===== BUTTON ===== */
+.btn-more{display:inline-block;padding:6px 18px;background:var(--primary);color:#fff !important;font-size:13px;font-weight:600;border-radius:4px;transition:background .2s,transform .2s;white-space:nowrap;cursor:pointer;border:none;font-family:var(--font)}
+.btn-more:hover{background:var(--primary-dark);transform:translateY(-1px)}
+
+/* ===== BACK BTN ===== */
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:#f0f4fd;color:var(--primary);border-radius:4px;font-size:13px;margin-bottom:20px;cursor:pointer;border:1px solid var(--border);transition:background .2s;font-family:var(--font)}
+.back-btn:hover{background:var(--border)}
+
+/* ===== SECTION TITLE ===== */
+.section-title{font-size:20px;color:var(--text);border-left:4px solid var(--primary);padding-left:12px;margin-bottom:20px}
+
+/* ===== PREVIEW GRID ===== */
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:8px}
+.preview-card{border:1px solid var(--border);border-top:3px solid var(--primary);border-radius:8px;padding:16px 18px;background:#fff;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.preview-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(-2px)}
+.preview-card h3{font-size:16px;color:var(--primary);margin-bottom:8px}
+.preview-card p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.preview-card .card-footer{display:flex;justify-content:flex-end}
+
+/* ===== EVENTS LIST ===== */
+.events-list .event-item{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+.events-list .event-item:last-child{border-bottom:none}
+.event-body{flex:1;min-width:0}
+.event-title{font-size:14px;font-weight:600;color:var(--text);cursor:pointer;transition:color .2s;line-height:1.5}
+.event-title:hover{color:var(--primary)}
+.event-meta{font-size:12px;color:var(--muted);margin:4px 0 6px;display:flex;gap:10px;flex-wrap:wrap}
+.event-meta span::before{content:'•';margin-right:4px}
+.event-meta span:first-child::before{content:''}
+.event-desc{font-size:13px;color:#444;line-height:1.5;margin:0}
+.event-actions{flex-shrink:0;padding-top:2px}
+
+/* ===== ARTICLE ===== */
+.article-header{margin-bottom:20px}
+.article-header h2{font-size:24px;color:var(--text);margin-bottom:8px}
+.article-meta{font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+.article-body{font-size:14px;line-height:1.75;color:var(--text)}
+.article-body h3{font-size:18px;color:var(--primary);margin:24px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.article-body h4{font-size:16px;color:var(--text);margin:16px 0 8px}
+.article-body ul{list-style:disc;padding-left:24px;margin:0 0 1em}
+.article-body ul li{margin-bottom:6px}
+.article-body p{margin-bottom:1em}
+
+/* ===== SPECIALIST CARDS ===== */
+.specialist-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:8px}
+.specialist-card{border:1px solid var(--border);border-top:3px solid var(--primary);border-radius:8px;padding:16px;cursor:pointer;transition:box-shadow .2s,transform .2s;background:#fff}
+.specialist-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(-2px)}
+.specialist-card .icon{font-size:28px;margin-bottom:10px}
+.specialist-card h3{font-size:16px;margin-bottom:8px;color:var(--text)}
+.specialist-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+
+/* ===== TABLE ===== */
+.expert-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+.expert-table th{background:var(--primary);color:#fff;padding:10px 14px;text-align:left;font-weight:600}
+.expert-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.expert-table tr:nth-child(even) td{background:#f0f4fd}
+.expert-table tr:hover td{background:#e8f0fe}
+
+/* ===== CALENDAR BLOCK ===== */
+.calendar-block{background:#f0f4fd;border-radius:8px;padding:16px 20px;margin-bottom:16px;border-left:4px solid var(--primary)}
+.calendar-block h3{color:var(--primary);font-size:16px;margin-bottom:8px}
+.calendar-block p{font-size:13px;line-height:1.6;color:var(--text);margin:0}
+
+/* ===== VIDEO GRID ===== */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:8px}
+.video-card{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;transition:box-shadow .2s}
+.video-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.video-thumb{width:100%;height:160px;background:#1a3a6b;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:48px;position:relative}
+.video-play{position:absolute;width:52px;height:52px;background:rgba(0,74,153,.85);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.video-info{padding:12px 14px}
+.video-info h4{font-size:14px;margin-bottom:4px;color:var(--text)}
+.video-info span{font-size:12px;color:var(--muted)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){.nav-item>.nav-link{padding:12px 10px;font-size:12px}}
+@media(max-width:860px){.nav-list{flex-wrap:wrap;justify-content:flex-start}.mega-panel{min-width:90vw;left:0;transform:none}.nav-item.open .mega-panel{transform:none}}
+</style>
 </head>
 <body>
 
-    <header class="site-header">
-        <img src="images/image.jpg" alt="Шапка Молния"class="header-image">
-        <div class="header-content">
-            <h1 class="site-title">Astro & Anomal's</h1>
+<header>
+  <!-- Верхняя часть -->
+  <div class="header-top">
+    <img src="images/Catatumbo_Lightning-5.jpg" alt="Молния">
+    <div class="header-overlay">
+      <div class="social-icons">
+        <a href="https://vk.com" target="_blank"><i class="fab fa-vk"></i></a>
+        <a href="https://t.me" target="_blank"><i class="fab fa-telegram"></i></a>
+      </div>
+      <div class="search-box">
+        <input type="text" placeholder="Поиск...">
+        <button type="button"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+  </div>
 
-            <div class="search-block">
-                <span>поиск</span>
-                <input type="text" placeholder="Что вы ищете?">
+  <!-- Нижняя синяя часть -->
+  <div class="header-bottom">
+    <div class="container">
+      <div class="brand-section">
+        <div class="logo" onclick="nav('home')">Sky<span>Horizon</span></div>
+        <div class="tagline">SkyHorizon — это линия, где сходятся атмосфера и космос, наука и интуиция, открывает свои тайны</div>
+      </div>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+
+          <li class="nav-item">
+            <a class="nav-link" onclick="nav('home')">Главное</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" onclick="nav('news')">Новости и статьи</a>
+          </li>
+
+          <!-- АСТРОЛОГИЯ -->
+          <li class="nav-item has-mega" id="menu-astro">
+            <a class="nav-link" onclick="toggleMega('menu-astro','astrology')">
+              Астрология <i class="fas fa-chevron-down nav-arrow"></i>
+            </a>
+            <div class="mega-panel">
+              <div class="mega-left">
+                <div class="mega-item" onmouseenter="showSub('menu-astro','as-spec')" onclick="nav('astro-specialists')">Специалисты</div>
+                <div class="mega-item" onmouseenter="showSub('menu-astro','as-hor')" onclick="nav('astro-horoscope')">Гороскоп <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-astro','as-zod')" onclick="nav('astro-zodiac')">Знаки Зодиака <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-astro','as-nam')" onclick="nav('astro-names')">Имена <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-astro','as-div')" onclick="nav('astro-divination')">Гадание <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-astro','as-cal')" onclick="nav('astro-calendar')">Календарь <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-astro','as-hol')" onclick="nav('astro-holidays')">Праздники <span class="mega-arrow">›</span></div>
+              </div>
+              <div class="mega-right">
+                <div class="mega-sub" id="as-spec">
+                  <span class="mega-sub-title">Астрологи и эксперты</span>
+                  <div class="mega-sub-item" onclick="nav('astro-specialists')">Известные астрологи</div>
+                  <div class="mega-sub-item" onclick="nav('astro-specialists')">История астрологии</div>
+                  <div class="mega-sub-item" onclick="nav('astro-specialists')">Современные практики</div>
+                </div>
+                <div class="mega-sub" id="as-hor">
+                  <span class="mega-sub-title">Гороскопы</span>
+                  <div class="mega-sub-item" onclick="nav('horoscope-daily')">Ежедневные гороскопы</div>
+                  <div class="mega-sub-item" onclick="nav('horoscope-west')">Знаки зодиака Запада</div>
+                  <div class="mega-sub-item" onclick="nav('horoscope-east')">Знаки зодиака Востока</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Детские гороскопы</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Тематические гороскопы</div>
+                </div>
+                <div class="mega-sub" id="as-zod">
+                  <span class="mega-sub-title">Знаки Зодиака</span>
+                  <div class="mega-sub-item" onclick="nav('stub')">Символы и Характеристика</div>
+                  <div class="mega-sub-item" onclick="nav('zodiac-history')">История зодиака</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Классификация</div>
+                  <div class="mega-sub-item" onclick="nav('zodiac-elements')">Знак зодиак по стихиям</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Планета покровитель</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Совместимость</div>
+                </div>
+                <div class="mega-sub" id="as-nam">
+                  <span class="mega-sub-title">Имена</span>
+                  <div class="mega-sub-item" onclick="nav('stub')">Выбор «По стране»</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Выбор «По региону»</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Выбор имён по группам</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Выбор по значению</div>
+                </div>
+                <div class="mega-sub" id="as-div">
+                  <span class="mega-sub-title">Гадание</span>
+                  <div class="mega-sub-item" onclick="nav('stub')">Правдивый расклад</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">По способам</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">По темам</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">По вопросам</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">По колодам Таро</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">По колодам Оракул</div>
+                </div>
+                <div class="mega-sub" id="as-cal">
+                  <span class="mega-sub-title">Лунный календарь</span>
+                  <div class="mega-sub-item" onclick="nav('cal-day')">Лунный на сутки</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Лунный по месяцам</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Лунный день и его характеристика</div>
+                </div>
+                <div class="mega-sub" id="as-hol">
+                  <span class="mega-sub-title">Праздники</span>
+                  <div class="mega-sub-item" onclick="nav('stub')">На сегодня в мире</div>
+                  <div class="mega-sub-item" onclick="nav('hol-history')">Сегодня в Истории</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">На месяц</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Самые любимые</div>
+                </div>
+              </div>
             </div>
-            
-            <div class="buttons-block">
-                <button class="header-button">Вход</button>
-                <button class="header-button">Регистрация</button>
+          </li>
+
+          <!-- ГИДРОМЕТЦЕНТР -->
+          <li class="nav-item has-mega" id="menu-hydro">
+            <a class="nav-link" onclick="toggleMega('menu-hydro','hydro')">
+              Гидрометцентр <i class="fas fa-chevron-down nav-arrow"></i>
+            </a>
+            <div class="mega-panel">
+              <div class="mega-left">
+                <div class="mega-item" onmouseenter="showSub('menu-hydro','h-fc')" onclick="nav('hydro-forecast')">Прогноз <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-hydro','h-fd')" onclick="nav('hydro-factdata')">Фактические данные <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-hydro','h-pd')" onclick="nav('stub')">Физические данные <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-hydro','h-an')" onclick="nav('hydro-anomaly')">Аномальные погоды <span class="mega-arrow">›</span></div>
+                <div class="mega-item" onmouseenter="showSub('menu-hydro','h-sp')" onclick="nav('hydro-specialists')">Специалисты <span class="mega-arrow">›</span></div>
+              </div>
+              <div class="mega-right">
+                <div class="mega-sub" id="h-fc">
+                  <span class="mega-sub-title">Прогнозы погоды</span>
+                  <div class="mega-sub-item" onclick="nav('stub')">Специалисты</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Глобальные</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Региональные</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Прогноз за 3 часа</div>
+                  <div class="mega-sub-item" onclick="nav('fc-video')">Видеопрогноз (онлайн-камеры)</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Прогноз пожароопасности</div>
+                  <div class="mega-sub-item" onclick="nav('fc-7days')">Прогноз на 7 дней</div>
+                </div>
+                <div class="mega-sub" id="h-fd">
+                  <span class="mega-sub-title">Фактические данные</span>
+                  <div class="mega-sub-item" onclick="nav('stub')">Текущая погода</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Синоптические карты</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Климатические данные</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Море и океаны</div>
+                </div>
+                <div class="mega-sub" id="h-pd">
+                  <span class="mega-sub-title">Физические данные</span>
+                  <div class="mega-sub-item" onclick="nav('stub')">Атмосферное давление</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Влажность воздуха</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Направление ветров</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Радиационный фон</div>
+                </div>
+                <div class="mega-sub" id="h-an">
+                  <span class="mega-sub-title">Аномалии</span>
+                  <div class="mega-sub-item" onclick="nav('stub')">Аномалии температуры</div>
+                  <div class="mega-sub-item" onclick="nav('stub')">Аномалии осадков</div>
+                  <div class="mega-sub-item" onclick="nav('hydro-anomaly')">Опасные явления</div>
+                </div>
+                <div class="mega-sub" id="h-sp">
+                  <span class="mega-sub-title">Специалисты</span>
+                  <div class="mega-sub-item" onclick="nav('spec-meteorologist')">Метеорологи</div>
+                  <div class="mega-sub-item" onclick="nav('spec-hydrologist')">Гидрологи</div>
+                  <div class="mega-sub-item" onclick="nav('spec-climatologist')">Климатологи</div>
+                </div>
+              </div>
             </div>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" onclick="nav('links')">Ссылки</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="nav('settings')">Настройки</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="nav('contacts')">Контакты</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="nav('about')">О нас</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="page-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-block">
+      <h3 class="sidebar-title">Астрология</h3>
+      <ul class="sidebar-list">
+        <li><a onclick="nav('astro-horoscope')">Сезонный прогноз (3 месяца)</a></li>
+        <li><a onclick="nav('astro-horoscope')">Прогноз аномалий на 1 месяц</a></li>
+        <li><a onclick="nav('horoscope-daily')">Ежедневный гороскоп</a></li>
+        <li><a onclick="nav('astro-calendar')">Лунный календарь</a></li>
+        <li><a onclick="nav('astro-specialists')">Специалисты</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-block">
+      <h3 class="sidebar-title">Гидрометцентр</h3>
+      <ul class="sidebar-list">
+        <li><a onclick="nav('hydro-forecast')">Погода в мире</a></li>
+        <li><a onclick="nav('stub')">Текущая погода</a></li>
+        <li><a onclick="nav('hydro-anomaly')">Аномалии</a></li>
+        <li><a onclick="nav('fc-video')">Видеопрогноз</a></li>
+        <li><a onclick="nav('hydro-specialists')">Специалисты</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- STUB -->
+    <div id="sec-stub" class="content-section">
+      <button class="back-btn" onclick="history.go(-1)">← Назад</button>
+      <h2 class="section-title">Раздел в разработке</h2>
+      <p style="color:var(--muted)">Эта страница находится в разработке. Выберите другой раздел.</p>
+    </div>
+
+    <!-- ========== ГЛАВНАЯ ========== -->
+    <div id="sec-home" class="content-section active">
+      <section class="news-section">
+        <h2 class="news-section-title">Новости Астрологии</h2>
+        <div class="news-item">
+          <div class="news-date">5.07.2025</div>
+          <div class="news-body"><a class="news-title-link" onclick="nav('astrology')">Вышел долгосрочный прогноз «Уран в Близнецах»</a></div>
+          <div><a class="btn-more" onclick="nav('astrology')">Подробнее</a></div>
         </div>
-    </header>
+        <hr>
+        <div class="news-item">
+          <div class="news-date">1.07.2025</div>
+          <div class="news-body"><a class="news-title-link" onclick="nav('astrology')">Самоотчёт по прогнозу 7-летней давности, Уран в Тельце</a></div>
+          <div><a class="btn-more" onclick="nav('astrology')">Подробнее</a></div>
+        </div>
+        <hr>
+        <div class="news-item">
+          <div class="news-date">17.06.2025</div>
+          <div class="news-body"><a class="news-title-link" onclick="nav('astrology')">Astrorum Conventus (АстроКон) 2025</a></div>
+          <div><a class="btn-more" onclick="nav('astrology')">Подробнее</a></div>
+        </div>
+      </section>
 
-    <main>
-        <h2>Контент страницы</h2>
-        <p>Текст начинается здесь...</p>
-    </main>
+      <section class="news-section">
+        <h2 class="news-section-title">Новости Гидрометцентр</h2>
+        <div class="news-item-full">
+          <div class="news-item-full-body">
+            <a class="news-title-link" onclick="nav('hydro')">Опасные явления на реках РФ по состоянию на 9-00 МСК 16 мая 2026 г.</a>
+            <div class="news-date-inline"><i class="far fa-calendar-alt"></i> 16 мая 2026</div>
+            <p>Опасные и неблагоприятные явления на реках, озёрах и водохранилищах Российской Федерации.</p>
+          </div>
+          <div class="news-item-full-actions"><a class="btn-more" onclick="nav('hydro')">Подробнее</a></div>
+        </div>
+        <hr>
+        <div class="news-item-full">
+          <div class="news-item-full-body">
+            <a class="news-title-link" onclick="nav('fc-video')">Видеопрогноз. О погоде 16–17 мая</a>
+            <div class="news-date-inline"><i class="far fa-calendar-alt"></i> 15 мая 2026</div>
+            <p>Об особенностях погоды в регионах России рассказала Виктория Дегтярёва.</p>
+          </div>
+          <div class="news-item-full-actions"><a class="btn-more" onclick="nav('fc-video')">Подробнее</a></div>
+        </div>
+        <hr>
+        <div class="news-item-full">
+          <div class="news-item-full-body">
+            <a class="news-title-link" onclick="nav('hydro')">Синоптическая карта: циклон над Сибирью</a>
+            <div class="news-date-inline"><i class="far fa-calendar-alt"></i> 14 мая 2026</div>
+            <p>На территорию Западной Сибири движется глубокий циклон, ожидаются осадки и понижение температуры.</p>
+          </div>
+          <div class="news-item-full-actions"><a class="btn-more" onclick="nav('hydro')">Подробнее</a></div>
+        </div>
+      </section>
+    </div>
 
+    <!-- ========== АСТРОЛОГИЯ (обзор) ========== -->
+    <div id="sec-astrology" class="content-section">
+      <button class="back-btn" onclick="nav('home')">← Главная</button>
+      <h2 class="section-title">Астрология</h2>
+      <p style="color:var(--muted);margin-bottom:20px">Исследуйте разделы астрологии — от гороскопов до лунного календаря.</p>
+      <div class="preview-grid">
+        <div class="preview-card" onclick="nav('astro-specialists')"><h3>Специалисты</h3><p>Известные астрологи, их биографии, вклад в развитие науки.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('astro-horoscope')"><h3>Гороскоп</h3><p>Ежедневные, западные, восточные и детские гороскопы.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('astro-zodiac')"><h3>Знаки Зодиака</h3><p>История, символы, стихии, планеты-покровители и совместимость.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('astro-names')"><h3>Имена</h3><p>Подбор имён по стране, региону, значению.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('astro-divination')"><h3>Гадание</h3><p>Расклады Таро, оракульные колоды, тематические гадания.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('astro-calendar')"><h3>Календарь</h3><p>Лунный календарь на сутки и по месяцам.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('astro-holidays')"><h3>Праздники</h3><p>Праздники мира, этот день в истории, любимые даты.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+      </div>
+    </div>
+
+    <!-- ========== АСТРО — СПЕЦИАЛИСТЫ ========== -->
+    <div id="sec-astro-specialists" class="content-section">
+      <button class="back-btn" onclick="nav('astrology')">← Астрология</button>
+      <h2 class="section-title">Специалисты Астрологии</h2>
+      <div class="events-list">
+        <div class="event-item">
+          <div class="event-body">
+            <div class="event-title">Клавдий Птолемей (ок. 100–170 н.э.)</div>
+            <div class="event-meta"><span>Древнегреческий учёный</span><span>Астрология, Астрономия</span></div>
+            <p class="event-desc">Автор «Тетрабиблоса» — главного труда западной астрологии. Систематизировал астрологические знания античности, связал движение планет с судьбами людей и государств.</p>
+          </div>
+          <div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div>
+        </div>
+        <div class="event-item">
+          <div class="event-body">
+            <div class="event-title">Аль-Бируни (973–1048)</div>
+            <div class="event-meta"><span>Персидский учёный</span><span>Астрология, Математика</span></div>
+            <p class="event-desc">В труде «Тафхим» изложил основы астрологии. Разработал методику составления гороскопов, внёс значительный вклад в развитие восточной астрологии.</p>
+          </div>
+          <div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div>
+        </div>
+        <div class="event-item">
+          <div class="event-body">
+            <div class="event-title">Нострадамус (1503–1566)</div>
+            <div class="event-meta"><span>Французский астролог и врач</span></div>
+            <p class="event-desc">Известен «Центуриями» — сборником предсказаний. Практиковал астрологию как медицинскую и пророческую науку. Его предсказания изучаются по всему миру.</p>
+          </div>
+          <div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== АСТРО — ГОРОСКОП (список) ========== -->
+    <div id="sec-astro-horoscope" class="content-section">
+      <button class="back-btn" onclick="nav('astrology')">← Астрология</button>
+      <h2 class="section-title">Гороскоп</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('horoscope-daily')">Ежедневные гороскопы</div><p class="event-desc">Индивидуальные прогнозы для всех 12 знаков зодиака на сегодня. Любовь, карьера, здоровье, финансы.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('horoscope-daily')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('horoscope-west')">Знаки зодиака Запада</div><p class="event-desc">Подробная характеристика всех 12 знаков западного зодиака: от Овна до Рыб.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('horoscope-west')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('horoscope-east')">Знаки зодиака Востока</div><p class="event-desc">Прогнозы по восточному (китайскому) календарю: Крыса, Бык, Тигр, Кролик и другие.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('horoscope-east')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('stub')">Детские гороскопы</div><p class="event-desc">Астрологические прогнозы для детей с учётом особенностей развития.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('stub')">Тематические гороскопы</div><p class="event-desc">Специализированные гороскопы: любовный, финансовый, деловой, здоровья.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <!-- Ежедневный гороскоп -->
+    <div id="sec-horoscope-daily" class="content-section">
+      <button class="back-btn" onclick="nav('astro-horoscope')">← Гороскоп</button>
+      <h2 class="section-title">Ежедневные гороскопы — 26 мая 2026</h2>
+      <div class="article-body">
+        <h4>♈ Овен (21.03–19.04)</h4><p>Энергичный день для новых начинаний. Марс даёт силу действовать. В любви будьте открыты — партнёр ждёт вашей инициативы.</p>
+        <h4>♉ Телец (20.04–20.05)</h4><p>Финансовые вопросы выходят на первый план. Венера благоприятствует переговорам. Избегайте импульсивных трат во второй половине дня.</p>
+        <h4>♊ Близнецы (21.05–20.06)</h4><p>Отличный день для деловых встреч, переговоров и изучения нового. Меркурий активизирует коммуникабельность.</p>
+        <h4>♋ Рак (21.06–22.07)</h4><p>Луна в благоприятной позиции. Интуиция обострена, доверяйте внутреннему голосу в важных решениях.</p>
+        <h4>♌ Лев (23.07–22.08)</h4><p>День благоприятен для творческих начинаний. Солнце придаёт уверенность и притягательность.</p>
+        <h4>♍ Дева (23.08–22.09)</h4><p>Хороший день для детальной работы и планирования. Уделите время делам, требующим точности.</p>
+      </div>
+    </div>
+
+    <!-- Знаки Запада -->
+    <div id="sec-horoscope-west" class="content-section">
+      <button class="back-btn" onclick="nav('astro-horoscope')">← Гороскоп</button>
+      <h2 class="section-title">Знаки зодиака западной традиции</h2>
+      <div class="article-body">
+        <p>Западная астрология основана на тропическом зодиаке и делит год на 12 периодов. Знаки описывают характер человека, определяемый положением Солнца в момент рождения.</p>
+        <h3>12 знаков западного зодиака</h3>
+        <ul>
+          <li><strong>♈ Овен</strong> (21.03–19.04) — Марс. Энергия, инициатива, лидерство.</li>
+          <li><strong>♉ Телец</strong> (20.04–20.05) — Венера. Стабильность, чувственность, упорство.</li>
+          <li><strong>♊ Близнецы</strong> (21.05–20.06) — Меркурий. Общительность, гибкость.</li>
+          <li><strong>♋ Рак</strong> (21.06–22.07) — Луна. Интуиция, эмоциональность, забота.</li>
+          <li><strong>♌ Лев</strong> (23.07–22.08) — Солнце. Щедрость, творчество, харизма.</li>
+          <li><strong>♍ Дева</strong> (23.08–22.09) — Меркурий. Аналитичность, точность.</li>
+          <li><strong>♎ Весы</strong> (23.09–22.10) — Венера. Дипломатичность, гармония.</li>
+          <li><strong>♏ Скорпион</strong> (23.10–21.11) — Плутон. Интенсивность, трансформация.</li>
+          <li><strong>♐ Стрелец</strong> (22.11–21.12) — Юпитер. Оптимизм, свобода.</li>
+          <li><strong>♑ Козерог</strong> (22.12–19.01) — Сатурн. Амбиции, дисциплина.</li>
+          <li><strong>♒ Водолей</strong> (20.01–18.02) — Уран. Независимость, новаторство.</li>
+          <li><strong>♓ Рыбы</strong> (19.02–20.03) — Нептун. Интуиция, сострадание.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Знаки Востока -->
+    <div id="sec-horoscope-east" class="content-section">
+      <button class="back-btn" onclick="nav('astro-horoscope')">← Гороскоп</button>
+      <h2 class="section-title">Знаки зодиака восточной традиции</h2>
+      <div class="article-body">
+        <p>Восточный зодиак основан на 12-летнем цикле. <strong>2026 год — год Лошади</strong> — символ свободы и движения вперёд.</p>
+        <ul>
+          <li>🐭 Крыса — 1960, 1972, 1984, 1996, 2008, 2020</li>
+          <li>🐮 Бык — 1961, 1973, 1985, 1997, 2009, 2021</li>
+          <li>🐯 Тигр — 1962, 1974, 1986, 1998, 2010, 2022</li>
+          <li>🐰 Кролик — 1963, 1975, 1987, 1999, 2011, 2023</li>
+          <li>🐉 Дракон — 1964, 1976, 1988, 2000, 2012, 2024</li>
+          <li>🐍 Змея — 1965, 1977, 1989, 2001, 2013, 2025</li>
+          <li>🐴 <strong>Лошадь — 1966, 1978, 1990, 2002, 2014, 2026</strong></li>
+          <li>🐐 Коза — 1967, 1979, 1991, 2003, 2015, 2027</li>
+          <li>🐒 Обезьяна — 1968, 1980, 1992, 2004, 2016, 2028</li>
+          <li>🐓 Петух — 1969, 1981, 1993, 2005, 2017, 2029</li>
+          <li>🐕 Собака — 1970, 1982, 1994, 2006, 2018, 2030</li>
+          <li>🐖 Свинья — 1971, 1983, 1995, 2007, 2019, 2031</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ========== АСТРО — ЗНАКИ ЗОДИАКА ========== -->
+    <div id="sec-astro-zodiac" class="content-section">
+      <button class="back-btn" onclick="nav('astrology')">← Астрология</button>
+      <h2 class="section-title">Знаки Зодиака</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('stub')">Символы и Характеристика</div><p class="event-desc">Визуальные символы каждого знака, их мифологическое происхождение.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('zodiac-history')">История зодиака</div><p class="event-desc">От шумерской астрологии до современности: как складывалась система знаков.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('zodiac-history')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('stub')">Классификация</div><p class="event-desc">Деление знаков на кардинальные, фиксированные и мутабельные.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('zodiac-elements')">Знак зодиака по стихиям</div><p class="event-desc">Разделение 12 знаков на стихии: Огонь, Земля, Воздух, Вода.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('zodiac-elements')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('stub')">Планеты-покровители</div><p class="event-desc">Управляющая планета каждого знака и её влияние на характер.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('stub')">Совместимость</div><p class="event-desc">Таблицы совместимости знаков в дружбе, любви и бизнесе.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <div id="sec-zodiac-elements" class="content-section">
+      <button class="back-btn" onclick="nav('astro-zodiac')">← Знаки Зодиака</button>
+      <h2 class="section-title">Знаки зодиака по стихиям</h2>
+      <div class="article-body">
+        <h3>🔥 Огонь — Овен, Лев, Стрелец</h3><p>Энергия, страсть, лидерство. Оптимизм и стремление к действию.</p>
+        <h3>🌍 Земля — Телец, Дева, Козерог</h3><p>Практичность, надёжность, терпение. Стремление к материальной стабильности.</p>
+        <h3>💨 Воздух — Близнецы, Весы, Водолей</h3><p>Интеллект, общительность, любознательность. Мастера коммуникации.</p>
+        <h3>💧 Вода — Рак, Скорпион, Рыбы</h3><p>Эмоциональность, интуиция, чуткость. Глубокая способность к эмпатии.</p>
+      </div>
+    </div>
+
+    <div id="sec-zodiac-history" class="content-section">
+      <button class="back-btn" onclick="nav('astro-zodiac')">← Знаки Зодиака</button>
+      <h2 class="section-title">История зодиака</h2>
+      <div class="article-body">
+        <h3>Истоки</h3><p>Первые зодиакальные знаки появились в Вавилоне около 2000 лет до н.э. Шумерские жрецы-астрологи разделили небосвод на 12 секторов, соответствующих 12 месяцам.</p>
+        <h3>Греческая традиция</h3><p>В V–IV вв. до н.э. греки переняли вавилонскую зодиакальную систему, дав знакам привычные нам названия. Арат Солийский и Птолемей систематизировали эти знания в классических трудах.</p>
+        <h3>Средневековье и эпоха Возрождения</h3><p>Через арабских учёных (Аль-Бируни, Аль-Кинди) астрология проникла в Европу, став частью университетского образования.</p>
+        <h3>Современность</h3><p>Сегодня западная астрология использует тропический зодиак, основанный на временах года, а не на реальном положении созвездий.</p>
+      </div>
+    </div>
+
+    <!-- Имена, Гадание, Календарь, Праздники — обзоры -->
+    <div id="sec-astro-names" class="content-section">
+      <button class="back-btn" onclick="nav('astrology')">← Астрология</button>
+      <h2 class="section-title">Имена</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title">Выбор «По стране»</div><p class="event-desc">Популярные имена разных стран и их астрологическое значение.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Выбор «По региону»</div><p class="event-desc">Региональные традиции именования и связь с астрологией.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Выбор имён по группам</div><p class="event-desc">Имена, сгруппированные по характеристикам и астрологическим признакам.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Выбор по значению</div><p class="event-desc">Значение имён, их история и астрологическое соответствие.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <div id="sec-astro-divination" class="content-section">
+      <button class="back-btn" onclick="nav('astrology')">← Астрология</button>
+      <h2 class="section-title">Гадание</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title">Правдивый расклад</div><p class="event-desc">Точный расклад для получения честного ответа на конкретный вопрос.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">По способам</div><p class="event-desc">Различные методы гадания: карты, руны, маятник, кофейная гуща.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">По колодам Таро</div><p class="event-desc">Классические и авторские колоды: Уэйт, Тот, Марсельское Таро.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">По колодам Оракул</div><p class="event-desc">Оракульные колоды для медитации и получения вдохновляющих посланий.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">По темам</div><p class="event-desc">Гадания на любовь, деньги, здоровье, карьеру.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">По вопросам</div><p class="event-desc">Ответы на конкретные жизненные вопросы через расклады.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <div id="sec-astro-calendar" class="content-section">
+      <button class="back-btn" onclick="nav('astrology')">← Астрология</button>
+      <h2 class="section-title">Лунный Календарь</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('cal-day')">Лунный на сутки</div><p class="event-desc">Подробный лунный календарь на сегодня: лунный день, фаза, знак Луны.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('cal-day')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Лунный по месяцам</div><p class="event-desc">Лунный календарь на текущий месяц: фазы луны, благоприятные дни.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Лунный день и его характеристика</div><p class="event-desc">Значение каждого из 30 лунных дней, их влияние на здоровье и работу.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <div id="sec-cal-day" class="content-section">
+      <button class="back-btn" onclick="nav('astro-calendar')">← Календарь</button>
+      <h2 class="section-title">Лунный календарь на сутки</h2>
+      <div class="calendar-block">
+        <h3>26 мая 2026 — 9-й Лунный день</h3>
+        <p>Луна в знаке <strong>Стрельца</strong>. Фаза: <strong>Растущая Луна</strong>. Хорошее время для обучения, путешествий и расширения кругозора.</p>
+      </div>
+      <div class="article-body">
+        <h3>Рекомендации на день</h3>
+        <ul>
+          <li><strong>Благоприятно:</strong> обучение, путешествия, публичные выступления, юридические вопросы</li>
+          <li><strong>Неблагоприятно:</strong> монотонный труд, рутинные дела, споры без необходимости</li>
+          <li><strong>Здоровье:</strong> внимание к бёдрам и печени (зона Стрельца)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="sec-astro-holidays" class="content-section">
+      <button class="back-btn" onclick="nav('astrology')">← Астрология</button>
+      <h2 class="section-title">Праздники</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title">На сегодня в мире</div><p class="event-desc">Все праздники, отмечаемые в мире сегодня, 26 мая 2026 года.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('hol-history')">Сегодня в Истории</div><p class="event-desc">Знаменательные исторические события этого дня.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('hol-history')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Праздники на месяц</div><p class="event-desc">Полный список праздников мая 2026 года.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Самые любимые праздники</div><p class="event-desc">Топ праздников, которые любят больше всего в разных странах.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <div id="sec-hol-history" class="content-section">
+      <button class="back-btn" onclick="nav('astro-holidays')">← Праздники</button>
+      <h2 class="section-title">Сегодня в Истории — 26 мая</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title">1828 — Обнаружен Каспар Хаузер</div><p class="event-desc">Мальчик, выросший в полной изоляции от общества. Его история вызвала широкий резонанс в Европе.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">1972 — Договор ОСВ-1</div><p class="event-desc">СССР и США подписали первое соглашение об ограничении стратегических вооружений.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <!-- ========== ГИДРОМЕТЦЕНТР (обзор) ========== -->
+    <div id="sec-hydro" class="content-section">
+      <button class="back-btn" onclick="nav('home')">← Главная</button>
+      <h2 class="section-title">Гидрометцентр</h2>
+      <p style="color:var(--muted);margin-bottom:20px">Актуальные данные о погоде, прогнозы и информация о специалистах.</p>
+      <div class="preview-grid">
+        <div class="preview-card" onclick="nav('hydro-forecast')"><h3>Прогноз</h3><p>Глобальные и региональные прогнозы, видеопрогнозы, прогноз пожароопасности.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('hydro-factdata')"><h3>Фактические данные</h3><p>Текущая погода, синоптические карты, климатические архивы.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('stub')"><h3>Физические данные</h3><p>Давление, влажность, направление ветров, радиационный фон.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('hydro-anomaly')"><h3>Аномальные погоды</h3><p>Аномалии температур и осадков, опасные явления.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+        <div class="preview-card" onclick="nav('hydro-specialists')"><h3>Специалисты</h3><p>Метеорологи, гидрологи и климатологи — кто они и чем занимаются.</p><div class="card-footer"><a class="btn-more">Перейти</a></div></div>
+      </div>
+    </div>
+
+    <!-- ========== ПРОГНОЗ ========== -->
+    <div id="sec-hydro-forecast" class="content-section">
+      <button class="back-btn" onclick="nav('hydro')">← Гидрометцентр</button>
+      <h2 class="section-title">Прогноз</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('fc-7days')">Прогноз на 7 дней</div><p class="event-desc">Детальный прогноз погоды на неделю по регионам России.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('fc-7days')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title" onclick="nav('fc-video')">Видеопрогноз (онлайн-камеры)</div><p class="event-desc">Прямые трансляции из городов России: наблюдайте погоду в реальном времени.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('fc-video')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Прогноз за 3 часа</div><p class="event-desc">Краткосрочный прогноз с интервалом 3 часа для вашего города.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Региональные прогнозы</div><p class="event-desc">Прогнозы по федеральным округам и отдельным регионам.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Прогноз пожароопасности</div><p class="event-desc">Карта пожарной опасности лесов России на ближайшие дни.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Глобальные прогнозы</div><p class="event-desc">Прогнозы погоды для крупнейших городов мира.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <div id="sec-fc-7days" class="content-section">
+      <button class="back-btn" onclick="nav('hydro-forecast')">← Прогноз</button>
+      <h2 class="section-title">Прогноз на 7 дней — Москва</h2>
+      <div class="article-body">
+        <table class="expert-table">
+          <thead><tr><th>Дата</th><th>Погода</th><th>День</th><th>Ночь</th><th>Осадки</th></tr></thead>
+          <tbody>
+            <tr><td>26.05 Вт</td><td>☁ Облачно</td><td>+18°C</td><td>+9°C</td><td>Дождь</td></tr>
+            <tr><td>27.05 Ср</td><td>⛅ Переменно</td><td>+20°C</td><td>+11°C</td><td>Нет</td></tr>
+            <tr><td>28.05 Чт</td><td>☀ Ясно</td><td>+23°C</td><td>+13°C</td><td>Нет</td></tr>
+            <tr><td>29.05 Пт</td><td>☀ Ясно</td><td>+25°C</td><td>+14°C</td><td>Нет</td></tr>
+            <tr><td>30.05 Сб</td><td>⛅ Переменно</td><td>+22°C</td><td>+13°C</td><td>Гроза</td></tr>
+            <tr><td>31.05 Вс</td><td>🌧 Дождь</td><td>+17°C</td><td>+10°C</td><td>Сильный</td></tr>
+            <tr><td>01.06 Пн</td><td>⛅ Переменно</td><td>+19°C</td><td>+11°C</td><td>Нет</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="sec-fc-video" class="content-section">
+      <button class="back-btn" onclick="nav('hydro-forecast')">← Прогноз</button>
+      <h2 class="section-title">Видеопрогноз — онлайн-камеры</h2>
+      <p style="color:var(--muted);margin-bottom:20px">Наблюдайте за погодой в реальном времени через онлайн-камеры.</p>
+      <div class="video-grid">
+        <div class="video-card"><div class="video-thumb">📷<div class="video-play">▶</div></div><div class="video-info"><h4>Москва — Красная площадь</h4><span>🔴 Прямой эфир · Москва</span></div></div>
+        <div class="video-card"><div class="video-thumb">📷<div class="video-play">▶</div></div><div class="video-info"><h4>Санкт-Петербург — Дворцовая площадь</h4><span>🔴 Прямой эфир · СПб</span></div></div>
+        <div class="video-card"><div class="video-thumb">📷<div class="video-play">▶</div></div><div class="video-info"><h4>Владивосток — набережная</h4><span>🔴 Прямой эфир · Владивосток</span></div></div>
+        <div class="video-card"><div class="video-thumb">📷<div class="video-play">▶</div></div><div class="video-info"><h4>Новосибирск — центр города</h4><span>🔴 Прямой эфир · Новосибирск</span></div></div>
+        <div class="video-card"><div class="video-thumb">📷<div class="video-play">▶</div></div><div class="video-info"><h4>Сочи — набережная</h4><span>🔴 Прямой эфир · Сочи</span></div></div>
+        <div class="video-card"><div class="video-thumb">📷<div class="video-play">▶</div></div><div class="video-info"><h4>Екатеринбург — площадь 1905</h4><span>🔴 Прямой эфир · Екатеринбург</span></div></div>
+      </div>
+    </div>
+
+    <!-- ========== ФАКТИЧЕСКИЕ ДАННЫЕ ========== -->
+    <div id="sec-hydro-factdata" class="content-section">
+      <button class="back-btn" onclick="nav('hydro')">← Гидрометцентр</button>
+      <h2 class="section-title">Фактические данные</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title">Текущая погода</div><p class="event-desc">Актуальные данные метеостанций по всей России: температура, давление, влажность.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Синоптические карты</div><p class="event-desc">Актуальные синоптические карты приземного давления и высотных уровней атмосферы.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Климатические данные</div><p class="event-desc">Исторические данные о климате регионов России: нормы температуры и осадков.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Море и океаны</div><p class="event-desc">Температура воды, волнение морей, прогнозы для морских акваторий России.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <!-- ========== АНОМАЛИИ ========== -->
+    <div id="sec-hydro-anomaly" class="content-section">
+      <button class="back-btn" onclick="nav('hydro')">← Гидрометцентр</button>
+      <h2 class="section-title">Аномальные погоды</h2>
+      <div class="events-list">
+        <div class="event-item">
+          <div class="event-body">
+            <div class="event-title">Аномально тёплая весна 2026 года в Сибири</div>
+            <div class="event-meta"><span>Май 2026</span><span>Аномалия: +4°C к норме</span></div>
+            <p class="event-desc">Средняя температура мая в Западной Сибири превысила норму на 4–5°C. Зафиксировано раннее таяние снежного покрова и аномально ранний ледоход на реках.</p>
+          </div>
+          <div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div>
+        </div>
+        <div class="event-item">
+          <div class="event-body">
+            <div class="event-title">Сильные дожди в Краснодарском крае</div>
+            <div class="event-meta"><span>16–18 мая 2026</span><span>Опасное явление</span></div>
+            <p class="event-desc">За трое суток выпало более двух месячных норм осадков. Подтоплены более 200 домовладений, введён режим ЧС в четырёх районах.</p>
+          </div>
+          <div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div>
+        </div>
+        <div class="event-item">
+          <div class="event-body">
+            <div class="event-title">Рекордная жара на Урале</div>
+            <div class="event-meta"><span>Май 2026</span><span>Рекорд для мая</span></div>
+            <p class="event-desc">В Челябинске зафиксировано +33°C — абсолютный рекорд мая. МЧС объявило штормовое предупреждение о возможных пожарах.</p>
+          </div>
+          <div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== СПЕЦИАЛИСТЫ ГИДРОМЕТ ========== -->
+    <div id="sec-hydro-specialists" class="content-section">
+      <button class="back-btn" onclick="nav('hydro')">← Гидрометцентр</button>
+      <h2 class="section-title">Специалисты Гидрометцентра</h2>
+      <p style="color:var(--muted);margin-bottom:20px">Кто такие метеорологи, гидрологи и климатологи — их работа, история и вклад в науку.</p>
+      <div class="specialist-cards">
+        <div class="specialist-card" onclick="nav('spec-meteorologist')"><div class="icon">🌤</div><h3>Метеорологи</h3><p>Изучают атмосферу и составляют прогнозы погоды. Всё о профессии и известных специалистах.</p></div>
+        <div class="specialist-card" onclick="nav('spec-hydrologist')"><div class="icon">💧</div><h3>Гидрологи</h3><p>Исследуют реки, озёра и подземные воды. Прогнозируют паводки.</p></div>
+        <div class="specialist-card" onclick="nav('spec-climatologist')"><div class="icon">🌍</div><h3>Климатологи</h3><p>Изучают долгосрочные закономерности климата и его изменения.</p></div>
+      </div>
+    </div>
+
+    <!-- ========== МЕТЕОРОЛОГИ ========== -->
+    <div id="sec-spec-meteorologist" class="content-section">
+      <button class="back-btn" onclick="nav('hydro-specialists')">← Специалисты</button>
+      <div class="article-header"><h2>Метеорологи</h2><div class="article-meta"><span>🌤 Атмосферные науки</span><span>Погода и климат</span></div></div>
+      <div class="article-body">
+        <h3>Кто такие метеорологи?</h3>
+        <p>Метеорологи — учёные, изучающие состояние и процессы в атмосфере Земли. Они анализируют температуру воздуха, давление, влажность, скорость и направление ветра. Главная задача — составление прогнозов погоды: от краткосрочных (до 3 суток) до долгосрочных (сезонных).</p>
+        <h3>Чем занимаются метеорологи?</h3>
+        <ul>
+          <li><strong>Оперативный мониторинг</strong> — непрерывное наблюдение через сеть метеостанций, радарные системы и спутниковые данные</li>
+          <li><strong>Прогнозирование</strong> — краткосрочные и среднесрочные прогнозы для населения, авиации, сельского хозяйства</li>
+          <li><strong>Предупреждение об опасных явлениях</strong> — штормовые предупреждения о грозах, ураганах, метелях</li>
+          <li><strong>Научные исследования</strong> — изучение атмосферных процессов, разработка моделей прогнозирования</li>
+        </ul>
+        <h3>Известные метеорологи</h3>
+        <table class="expert-table">
+          <thead><tr><th>Имя</th><th>Годы</th><th>Страна</th><th>Вклад</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Михаил Ломоносов</strong></td><td>1711–1765</td><td>Россия</td><td>Заложил основы научной метеорологии в России, описал природу гроз и молний</td></tr>
+            <tr><td><strong>Александр Воейков</strong></td><td>1842–1916</td><td>Россия</td><td>«Климаты земного шара» — классика. Основатель отечественной климатологии</td></tr>
+            <tr><td><strong>Вильгельм Бьеркнес</strong></td><td>1862–1951</td><td>Норвегия</td><td>Разработал теорию атмосферных фронтов. Основоположник синоптического анализа</td></tr>
+            <tr><td><strong>Льюис Ричардсон</strong></td><td>1881–1953</td><td>Великобритания</td><td>Предложил численный прогноз погоды; его идеи стали основой компьютерных моделей</td></tr>
+            <tr><td><strong>Евгений Федоров</strong></td><td>1910–1981</td><td>СССР</td><td>Участник дрейфующей станции «Северный полюс-1», вклад в полярную метеорологию</td></tr>
+          </tbody>
+        </table>
+        <h3>Современная метеорология</h3>
+        <p>Сегодня метеорологи работают с суперкомпьютерами, обрабатывающими данные тысяч станций и десятков спутников. Ведущие службы мира: <strong>Росгидромет</strong>, <strong>ECMWF</strong>, <strong>NOAA</strong>, <strong>JMA</strong>.</p>
+      </div>
+    </div>
+
+    <!-- ========== ГИДРОЛОГИ ========== -->
+    <div id="sec-spec-hydrologist" class="content-section">
+      <button class="back-btn" onclick="nav('hydro-specialists')">← Специалисты</button>
+      <div class="article-header"><h2>Гидрологи</h2><div class="article-meta"><span>💧 Науки о воде</span><span>Реки, озёра, подземные воды</span></div></div>
+      <div class="article-body">
+        <h3>Кто такие гидрологи?</h3>
+        <p>Гидрологи изучают воды суши: реки, озёра, болота, ледники и подземные воды. Они исследуют водный цикл Земли, прогнозируют паводки и наводнения, оценивают ресурсы пресной воды.</p>
+        <h3>Чем занимаются гидрологи?</h3>
+        <ul>
+          <li><strong>Мониторинг водных объектов</strong> — измерение уровня, расхода воды, температуры рек и озёр</li>
+          <li><strong>Прогноз паводков</strong> — заблаговременное предупреждение об опасных подъёмах воды</li>
+          <li><strong>Оценка водных ресурсов</strong> — анализ запасов пресной воды для водоснабжения и орошения</li>
+          <li><strong>Исследование ледников</strong> — изучение динамики льдов Арктики, горных ледников</li>
+          <li><strong>Экологическая гидрология</strong> — оценка состояния водных экосистем</li>
+        </ul>
+        <h3>Известные гидрологи</h3>
+        <table class="expert-table">
+          <thead><tr><th>Имя</th><th>Годы</th><th>Страна</th><th>Достижения</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Михаил Рыкачёв</strong></td><td>1840–1919</td><td>Россия</td><td>Основатель Главной физической обсерватории, организатор гидрологической сети России</td></tr>
+            <tr><td><strong>Юлий Шокальский</strong></td><td>1856–1940</td><td>Россия</td><td>Выдающийся географ. Исследовал Каспийское и Чёрное моря. Ввёл термин «мировой океан»</td></tr>
+            <tr><td><strong>Андрей Апполов</strong></td><td>1904–1976</td><td>СССР</td><td>Классик советской гидрологии, специалист по расчётам стока и прогнозу паводков</td></tr>
+          </tbody>
+        </table>
+        <h3>Современная гидрология</h3>
+        <p>Современные гидрологи используют спутниковые технологии для оценки состояния ледников и измерения уровня воды. Угроза паводков и нехватки пресной воды делает профессию особенно востребованной.</p>
+      </div>
+    </div>
+
+    <!-- ========== КЛИМАТОЛОГИ ========== -->
+    <div id="sec-spec-climatologist" class="content-section">
+      <button class="back-btn" onclick="nav('hydro-specialists')">← Специалисты</button>
+      <div class="article-header"><h2>Климатологи</h2><div class="article-meta"><span>🌍 Науки о климате</span><span>Долгосрочные закономерности</span></div></div>
+      <div class="article-body">
+        <h3>Кто такие климатологи?</h3>
+        <p>Климатологи изучают долгосрочные закономерности погоды — климат Земли, его изменения на протяжении десятилетий и столетий. Они устанавливают климатические нормы, исследуют причины изменения климата и разрабатывают прогнозы.</p>
+        <h3>Чем занимаются климатологи?</h3>
+        <ul>
+          <li><strong>Анализ данных</strong> — обработка многолетних рядов наблюдений температуры, осадков, ветра</li>
+          <li><strong>Климатическое моделирование</strong> — разработка компьютерных моделей климата Земли (GCM)</li>
+          <li><strong>Изучение изменений климата</strong> — выявление причин потепления или похолодания</li>
+          <li><strong>Палеоклиматология</strong> — реконструкция климата прошлого по кернам льда, кольцам деревьев</li>
+          <li><strong>Климатическое районирование</strong> — создание карт климатических зон</li>
+        </ul>
+        <h3>Известные климатологи</h3>
+        <table class="expert-table">
+          <thead><tr><th>Имя</th><th>Годы</th><th>Страна</th><th>Вклад</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Владимир Кёппен</strong></td><td>1846–1940</td><td>Германия/Россия</td><td>Классификация климатов Кёппена — используется по всему миру по сей день</td></tr>
+            <tr><td><strong>Михаил Будыко</strong></td><td>1920–2001</td><td>СССР/Россия</td><td>Изучал радиационный баланс Земли. Первым предсказал глобальное потепление в 1960-х</td></tr>
+            <tr><td><strong>Сюкуро Манабе</strong></td><td>1931–н.вр.</td><td>Япония/США</td><td>Нобелевская премия 2021. Создал климатические модели, показавшие роль CO₂ в потеплении</td></tr>
+            <tr><td><strong>Клаус Хассельман</strong></td><td>1931–2023</td><td>Германия</td><td>Нобелевская премия 2021. Методы обнаружения сигнала изменения климата</td></tr>
+          </tbody>
+        </table>
+        <h3>Климатология сегодня</h3>
+        <p>МГЭИК (IPCC) объединяет более 1300 климатологов из 70 стран для подготовки оценочных докладов о состоянии климата. Россия участвует через систему наблюдательных станций Росгидромета.</p>
+      </div>
+    </div>
+
+    <!-- ========== ПРОЧИЕ СТРАНИЦЫ ========== -->
+    <div id="sec-news" class="content-section">
+      <button class="back-btn" onclick="nav('home')">← Главная</button>
+      <h2 class="section-title">Новости и статьи</h2>
+      <div class="events-list">
+        <div class="event-item"><div class="event-body"><div class="event-title">Уран переходит в Близнецов: что ждать от 2026–2033</div><div class="event-meta"><span>5 июля 2025</span><span>Астрология</span></div><p class="event-desc">Уран завершает транзит через Тельца. Ожидаются перемены в сфере IT, транспорта и коммуникаций.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+        <div class="event-item"><div class="event-body"><div class="event-title">Аномальная жара в Европе: май 2026 побил рекорды</div><div class="event-meta"><span>20 мая 2026</span><span>Гидрометцентр</span></div><p class="event-desc">Средняя температура мая в Западной Европе превысила норму на 3–5°C.</p></div><div class="event-actions"><a class="btn-more" onclick="nav('stub')">Подробнее</a></div></div>
+      </div>
+    </div>
+
+    <div id="sec-links" class="content-section">
+      <button class="back-btn" onclick="nav('home')">← Главная</button>
+      <h2 class="section-title">Ссылки</h2>
+      <div class="article-body"><ul>
+        <li><a href="https://meteoinfo.ru" target="_blank">meteoinfo.ru</a> — Гидрометцентр России</li>
+        <li><a href="https://www.ecmwf.int" target="_blank">ecmwf.int</a> — Европейский центр прогнозов погоды</li>
+        <li><a href="https://www.noaa.gov" target="_blank">noaa.gov</a> — NOAA, США</li>
+        <li><a href="https://www.wmo.int" target="_blank">wmo.int</a> — Всемирная метеорологическая организация</li>
+      </ul></div>
+    </div>
+
+    <div id="sec-contacts" class="content-section">
+      <button class="back-btn" onclick="nav('home')">← Главная</button>
+      <h2 class="section-title">Контакты</h2>
+      <div class="article-body">
+        <p>📧 E-mail: info@skyhorizon.ru</p>
+        <p>📱 Telegram: @skyhorizon_official</p>
+        <p>🔵 ВКонтакте: vk.com/skyhorizon</p>
+      </div>
+    </div>
+
+    <div id="sec-about" class="content-section">
+      <button class="back-btn" onclick="nav('home')">← Главная</button>
+      <h2 class="section-title">О нас</h2>
+      <div class="article-body">
+        <p>SkyHorizon — информационный портал, посвящённый метеорологии, гидрологии, климатологии и астрологии. Мы объединяем научные данные и астрологические практики, предоставляя актуальную информацию о погоде, природных явлениях и небесных событиях.</p>
+        <h3>Наша миссия</h3>
+        <p>SkyHorizon — это линия, где сходятся атмосфера и космос, наука и интуиция. Мы стремимся сделать знания о природе доступными каждому.</p>
+      </div>
+    </div>
+
+    <div id="sec-settings" class="content-section">
+      <button class="back-btn" onclick="nav('home')">← Главная</button>
+      <h2 class="section-title">Настройки</h2>
+      <p style="color:var(--muted)">Раздел настроек находится в разработке.</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   Маршрутизация и мега-меню
+============================================================ */
+
+// Показать нужную секцию
+function nav(id) {
+  document.querySelectorAll('.content-section').forEach(function(s){
+    s.classList.remove('active');
+  });
+  var target = document.getElementById('sec-' + id);
+  if (!target) target = document.getElementById('sec-stub');
+  target.classList.add('active');
+  target.scrollIntoView({behavior:'smooth', block:'start'});
+  closeAllMenus();
+}
+
+// Переключение мега-меню (клик по пункту верхнего уровня)
+function toggleMega(menuId, sectionId) {
+  var item = document.getElementById(menuId);
+  var wasOpen = item.classList.contains('open');
+  closeAllMenus();
+  if (!wasOpen) {
+    item.classList.add('open');
+    // Активировать первый подпункт
+    var firstItem = item.querySelector('.mega-item');
+    if (firstItem) {
+      var subId = firstItem.querySelector('.mega-sub-item') ? null : null;
+      item.querySelectorAll('.mega-item').forEach(function(mi){ mi.classList.remove('active'); });
+      firstItem.classList.add('active');
+      // Показать первый sub
+      item.querySelectorAll('.mega-sub').forEach(function(s){ s.style.display='none'; });
+      var firstSub = item.querySelector('.mega-sub');
+      if (firstSub) firstSub.style.display = 'block';
+    }
+  }
+}
+
+// Показ подпунктов в правой колонке при наведении
+function showSub(menuId, subId) {
+  var panel = document.getElementById(menuId);
+  // Убрать активное со всех mega-item
+  panel.querySelectorAll('.mega-item').forEach(function(mi){ mi.classList.remove('active'); });
+  // Активировать нужный (найти по onmouseenter)
+  panel.querySelectorAll('.mega-item').forEach(function(mi){
+    if (mi.getAttribute('onmouseenter') && mi.getAttribute('onmouseenter').indexOf("'"+subId+"'") !== -1) {
+      mi.classList.add('active');
+    }
+  });
+  // Скрыть все подпункты
+  panel.querySelectorAll('.mega-sub').forEach(function(s){ s.style.display='none'; });
+  // Показать нужный
+  var target = document.getElementById(subId);
+  if (target) target.style.display = 'block';
+}
+
+function closeAllMenus() {
+  document.querySelectorAll('.nav-item.has-mega').forEach(function(m){
+    m.classList.remove('open');
+  });
+}
+
+// Закрыть при клике вне меню
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.nav-item')) closeAllMenus();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeAllMenus();
+});
+
+// Инициализация: показать первые sub-элементы в каждом мега-меню
+document.querySelectorAll('.mega-sub').forEach(function(s){ s.style.display = 'none'; });
+</script>
 </body>
 </html>

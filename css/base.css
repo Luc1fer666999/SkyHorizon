@@ -1,0 +1,61 @@
+/* ===== ПЕРЕМЕННЫЕ ===== */
+:root {
+    --blue:       #004a99;
+    --blue-dark:  #003580;
+    --blue-light: #e6f1fb;
+    --white:      #ffffff;
+    --text:       #111111;
+    --text-muted: #555555;
+    --border:     #dddddd;
+    --bg:         #f5f7fa;
+    --radius:     4px;
+    --shadow:     0 4px 20px rgba(0,0,0,0.12);
+}
+
+/* ===== СБРОС ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1,h2,h3,h4 { margin: 0; }
+p { margin: 0 0 8px; }
+hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+
+/* ===== КОНТЕЙНЕР ===== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===== КНОПКА ПОДРОБНЕЕ ===== */
+.btn-more {
+    display: inline-block;
+    padding: 5px 14px;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 13px;
+    border-radius: var(--radius);
+    transition: background 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.btn-more:hover { background: var(--blue-dark); color: var(--white); }
+
+/* ===== МАКЕТ СТРАНИЦЫ ===== */
+.page-layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: flex-start;
+    min-height: 600px;
+}

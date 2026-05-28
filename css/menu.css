@@ -1,0 +1,186 @@
+/* ===== ГЛАВНОЕ МЕНЮ ===== */
+.main-menu {
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+.main-menu > ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+}
+.main-menu > ul > li {
+    position: static;
+}
+.main-menu > ul > li > a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 14px;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.main-menu > ul > li > a:hover,
+.main-menu > ul > li.menu-open > a {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+.dropdown-arrow {
+    font-size: 10px;
+    transition: transform 0.25s;
+}
+.menu-open .dropdown-arrow { transform: rotate(180deg); }
+
+/* ===== МЕГАМЕНЮ (панель как на оранжевой картинке, но белая) ===== */
+.mega-panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 3px solid var(--blue);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+    z-index: 1000;
+    min-height: 200px;
+}
+.mega-panel.is-open { display: flex; }
+
+/* Левая колонка — список пунктов */
+.mega-col-items {
+    width: 240px;
+    flex-shrink: 0;
+    border-right: 1px solid #eee;
+    padding: 8px 0;
+    background: #fff;
+}
+.mega-col-items li { margin: 0; }
+.mega-col-items li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 400;
+    transition: background 0.15s, color 0.15s;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+}
+.mega-col-items li a:hover,
+.mega-col-items li.sub-active > a {
+    background: var(--blue-light);
+    color: var(--blue);
+    border-left-color: var(--blue);
+}
+.mega-col-items li a .sub-arrow {
+    font-size: 10px;
+    opacity: 0.5;
+}
+
+/* Правая колонка — подпункты */
+.mega-col-sub {
+    flex: 1;
+    padding: 8px 0;
+    display: none;
+    background: #fff;
+}
+.mega-col-sub.sub-visible { display: block; }
+
+.mega-col-sub .sub-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 20px 4px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 4px;
+}
+.mega-col-sub ul { padding: 0; margin: 0; }
+.mega-col-sub ul li a {
+    display: block;
+    padding: 9px 24px;
+    color: var(--text);
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+}
+.mega-col-sub ul li a:hover {
+    background: var(--blue-light);
+    color: var(--blue);
+}
+.mega-col-sub ul li + li { border-top: 1px solid #f5f5f5; }
+
+/* Третья колонка (подподпункты) */
+.mega-col-sub2 {
+    width: 240px;
+    flex-shrink: 0;
+    border-left: 1px solid #eee;
+    padding: 8px 0;
+    background: #fafafa;
+    display: none;
+}
+.mega-col-sub2.sub2-visible { display: block; }
+.mega-col-sub2 .sub-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 20px 4px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 4px;
+}
+.mega-col-sub2 ul li a {
+    display: block;
+    padding: 9px 24px;
+    color: var(--text);
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+}
+.mega-col-sub2 ul li a:hover {
+    background: var(--blue-light);
+    color: var(--blue);
+}
+.mega-col-sub2 ul li + li { border-top: 1px solid #efefef; }
+
+/* ===== ПРОСТОЕ ВЫПАДАЮЩЕЕ МЕНЮ (для Главное, Ссылки и т.п.) ===== */
+.simple-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: 3px solid var(--blue);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+    min-width: 200px;
+    z-index: 1000;
+    padding: 6px 0;
+}
+.simple-dropdown.is-open { display: block; }
+.simple-dropdown li a {
+    display: block;
+    padding: 9px 18px;
+    color: var(--text);
+    font-size: 14px;
+    transition: background 0.15s;
+}
+.simple-dropdown li a:hover { background: var(--blue-light); color: var(--blue); }
+.simple-dropdown li + li { border-top: 1px solid #f0f0f0; }
+
+/* ===== ОВЕРЛЕЙ при открытом меню ===== */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    cursor: default;
+}
+.menu-overlay.is-active { display: block; }

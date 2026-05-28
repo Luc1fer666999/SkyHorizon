@@ -1,0 +1,35 @@
+/* ===== БОКОВАЯ ПАНЕЛЬ ===== */
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    background: #fff;
+}
+.sidebar-block {
+    padding: 0 0 16px;
+    margin-bottom: 4px;
+}
+.sidebar-block + .sidebar-block {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+}
+.sidebar-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px 14px;
+}
+.sidebar-list {
+    list-style: disc;
+    padding: 0 12px 0 30px;
+    margin: 0;
+}
+.sidebar-list li { margin-bottom: 5px; }
+.sidebar-list a {
+    color: #1a5fb4;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.sidebar-list a:hover { text-decoration: underline; }
+ 
